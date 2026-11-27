@@ -25,7 +25,7 @@ services:
   # in parallel alongside the `app` target's own build.
   migrate:
     build:
-      context: .
+      context: ./web
       target: prisma
     # Then the partial indexes Prisma's schema can't express (see prisma/sql/).
     command: ["sh", "-c", "npx prisma db push --accept-data-loss && npx prisma db execute --file prisma/sql/partial-indexes.sql"]
@@ -37,7 +37,7 @@ services:
 
   app:
     build:
-      context: .
+      context: ./web
       # docker-compose only substitutes `args:` from the shell/.env at the
       # project root (not from `env_file:` below, which is runtime-only) —
       # export these or add them to a plain `.env` here before `compose build`.
@@ -88,7 +88,7 @@ services:
   # Safe to delete this service (and the `uploads` volume) once confirmed.
   migrate-uploads-to-s3:
     build:
-      context: .
+      context: ./web
       target: prisma
     command: ["npx", "tsx", "prisma/migrate-uploads-to-s3.ts"]
     env_file: .env.production
